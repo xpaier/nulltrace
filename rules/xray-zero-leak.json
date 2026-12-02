@@ -1,0 +1,37 @@
+{
+  "_comment": "Nulltrace Zero-Leak DNS & Routing Snippet for Xray-core / v2rayN. Repo: https://github.com/xpaier/nulltrace | Verify: https://nulltrace.tokenbeez.com/leak-test/",
+  "dns": {
+    "queryStrategy": "UseIPv4",
+    "disableFallback": true,
+    "servers": [
+      {
+        "address": "https://cloudflare-dns.com/dns-query",
+        "domains": ["geosite:geolocation-!cn"]
+      },
+      {
+        "address": "https://dns.google/dns-query"
+      }
+    ]
+  },
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "type": "field",
+        "protocol": ["bittorrent"],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "port": "53",
+        "network": "udp,tcp",
+        "outboundTag": "proxy"
+      },
+      {
+        "type": "field",
+        "ip": ["geoip:private"],
+        "outboundTag": "direct"
+      }
+    ]
+  }
+}
