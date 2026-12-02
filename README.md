@@ -60,4 +60,4 @@ Found a false positive on a specific proxy core, ISP, or browser build? Open an 
 
 ## License
 
-MIT © 2026 Tokenbeez
+The proxy rule templates and documentation in this repository are licensed under the [MIT License](./LICENSE). The Nulltrace browser extension and hosted probe service remain proprietary software © 2026 Tokenbeez.
